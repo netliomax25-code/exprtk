@@ -891,19 +891,38 @@ namespace exprtk
             template <typename T>
             inline int to_int32_impl(const T v, real_type_tag)
             {
-               return static_cast<int>(v);
+               if (is_nan_impl(v, real_type_tag()))
+                  return 0;
+               else if (v >= static_cast<T>(std::numeric_limits<int>::max()))
+                  return std::numeric_limits<int>::max();
+               else if (v <= static_cast<T>(std::numeric_limits<int>::min()))
+                  return std::numeric_limits<int>::min();
+               else
+                  return static_cast<int>(v);
             }
 
             template <typename T>
             inline _int64_t to_int64_impl(const T v, real_type_tag)
             {
-               return static_cast<_int64_t>(v);
+               if (is_nan_impl(v, real_type_tag()))
+                  return 0;
+               else if (v >= static_cast<T>(std::numeric_limits<_int64_t>::max()))
+                  return std::numeric_limits<_int64_t>::max();
+               else if (v <= static_cast<T>(std::numeric_limits<_int64_t>::min()))
+                  return std::numeric_limits<_int64_t>::min();
+               else
+                  return static_cast<_int64_t>(v);
             }
 
             template <typename T>
             inline _uint64_t to_uint64_impl(const T v, real_type_tag)
             {
-               return static_cast<_uint64_t>(v);
+               if (is_nan_impl(v, real_type_tag()) || (v <= T(0)))
+                  return 0;
+               else if (v >= static_cast<T>(std::numeric_limits<_uint64_t>::max()))
+                  return std::numeric_limits<_uint64_t>::max();
+               else
+                  return static_cast<_uint64_t>(v);
             }
 
             template <typename T>
