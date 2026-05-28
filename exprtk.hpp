@@ -4977,6 +4977,10 @@ namespace exprtk
          {
             if (!exprtk::details::numeric::is_integer(v_))
                return false;
+            else if (v_ >= static_cast<T>(std::numeric_limits<IntType>::max()))
+               return false;
+            else if (v_ <= static_cast<T>(std::numeric_limits<IntType>::min()))
+               return false;
 
             i = static_cast<IntType>(v_);
 
@@ -4989,6 +4993,8 @@ namespace exprtk
             if (v_ < T(0))
                return false;
             else if (!exprtk::details::numeric::is_integer(v_))
+               return false;
+            else if (v_ >= static_cast<T>(std::numeric_limits<UIntType>::max()))
                return false;
 
             u = static_cast<UIntType>(v_);
