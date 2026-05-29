@@ -45939,6 +45939,9 @@ namespace exprtk
 
          const std::size_t s = static_cast<std::size_t>(scalar_t(parameters[3])());
 
+         if (s > (y.size() - 1) - r1)
+            return std::numeric_limits<T>::quiet_NaN();
+
          for (std::size_t i = r0; i <= r1; ++i)
          {
             y[i] = (a * x[i]) + (b * y[i + s]);
@@ -45991,6 +45994,9 @@ namespace exprtk
          const T b = scalar_t(parameters[2])();
 
          const std::size_t s = static_cast<std::size_t>(scalar_t(parameters[3])());
+
+         if (s > (y.size() - 1) - r1)
+            return std::numeric_limits<T>::quiet_NaN();
 
          for (std::size_t i = r0; i <= r1; ++i)
          {
