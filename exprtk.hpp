@@ -1083,7 +1083,7 @@ namespace exprtk
             template <typename T>
             inline T shr_impl(const T v0, const T v1, real_type_tag)
             {
-               return v0 * (T(1) / std::pow(T(2),static_cast<T>(static_cast<int>(v1))));
+               return v0 * (T(1) / std::pow(T(2),std::trunc(v1)));
             }
 
             template <typename T>
@@ -1095,7 +1095,7 @@ namespace exprtk
             template <typename T>
             inline T shl_impl(const T v0, const T v1, real_type_tag)
             {
-               return v0 * std::pow(T(2),static_cast<T>(static_cast<int>(v1)));
+               return v0 * std::pow(T(2),std::trunc(v1));
             }
 
             template <typename T>
