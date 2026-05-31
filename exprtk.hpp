@@ -45528,6 +45528,9 @@ namespace exprtk
             return std::numeric_limits<T>::quiet_NaN();
          }
 
+         if (n > (r1 - r0))
+            return std::numeric_limits<T>::quiet_NaN();
+
          std::nth_element(
             vec.begin() + r0,
             vec.begin() + r0 + n ,
